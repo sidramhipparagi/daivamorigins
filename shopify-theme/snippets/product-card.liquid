@@ -1,0 +1,48 @@
+<div class="product-card" data-material="{{ product.type | downcase }}">
+  <a href="{{ product.url }}" class="product-card-link" aria-label="{{ product.title }}">
+    <div class="product-card-media">
+      {%- if product.featured_image != blank -%}
+        <img src="{{ product.featured_image | image_url: width: 600 }}"
+             alt="{{ product.featured_image.alt | default: product.title }}"
+             width="600"
+             height="600"
+             loading="lazy"
+             class="product-card-img">
+        {%- if product.images[1] != blank -%}
+          <img src="{{ product.images[1] | image_url: width: 600 }}"
+               alt="{{ product.images[1].alt | default: product.title }}"
+               width="600"
+               height="600"
+               loading="lazy"
+               class="product-card-img product-card-img--hover">
+        {%- endif -%}
+      {%- else -%}
+        <div class="product-card-img-placeholder">
+          {{ product.title | slice: 0 }}
+        </div>
+      {%- endif -%}
+
+      <div class="product-card-overlay">
+        <button class="btn btn-primary product-card-quickadd"
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ product.first_available_variant.id }}">
+          Add to Cart
+        </button>
+      </div>
+
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card-badge">Sale</span>
+      {%- endif -%}
+    </div>
+
+    <div class="product-card-info">
+      {%- if product.type != blank -%}
+        <span class="product-card-material">{{ product.type }}</span>
+      {%- endif -%}
+      <h3 class="product-card-title">{{ product.title }}</h3>
+      <div class="product-card-price">
+        {% render 'price', product: product %}
+      </div>
+    </div>
+  </a>
+</div>

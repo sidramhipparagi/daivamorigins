@@ -1,0 +1,102 @@
+Create a modern, minimal luxury Shopify store theme for a premium handcrafted metal decor export brand.
+The theme should be compatible with Shopify’s theme architecture and should use Shopify Liquid templates so it can be deployed as a custom Shopify theme.
+BUSINESS CONTEXT
+This is a website for an Indian export business that sells handcrafted metal STATUE AND decor items made from brass, copper, and bronze to international customers.
+The store will accept international payments (via gateways such as Razorpay, Stripe, or Shopify Payments), so the website must include all compliance pages required for payment gateway approval.
+DESIGN STYLE
+The visual design should follow high-end luxury brand aesthetics.
+Design principles:
+• Minimal luxury design
+• Elegant and spacious layout
+• Strong typography hierarchy
+• Premium product presentation
+• Soft textures and subtle grain effects
+• Cinematic product imagery
+• Smooth hover transitions
+Avoid typical ecommerce template styles.
+FONTS
+Use Google Fonts: Outfit
+Typography hierarchy:
+• Main headings → Outfit Bold
+• Section titles → Outfit SemiBold
+• Body text → Outfit Medium
+Ensure proper spacing and luxury typography scale.
+Avoid bright or saturated colors.
+VISUAL DETAILS
+• Large cinematic hero section
+• Clean product grids
+• Elegant hover animations
+• Subtle grain overlay texture
+• Minimal micro-interactions
+Incorporate premium flower decor inspiration at only about 1%, such as extremely subtle ornamental motifs or background inspiration. The design must not look floral.
+SHOPIFY THEME STRUCTURE
+Generate a complete Shopify theme structure including:
+layout/
+• theme.liquid
+templates/
+• index.liquid
+• product.liquid
+• collection.liquid
+• page.liquid
+• cart.liquid
+sections/
+• hero-banner.liquid
+• featured-products.liquid
+• craftsmanship-section.liquid
+• product-grid.liquid
+• newsletter.liquid
+• footer.liquid
+• header.liquid
+snippets/
+• product-card.liquid
+• navigation.liquid
+• price.liquid
+assets/
+• theme.css
+• theme.js
+pages/
+Create the following pages and ensure they are linked in the footer for payment gateway compliance:
+• About Us
+• Contact Us
+• Privacy Policy
+• Terms and Conditions
+• Refund and Cancellation Policy
+• Shipping Policy
+These pages should contain realistic professional policy text suitable for an international ecommerce export business.
+HOMEPAGE STRUCTURE
+Hero Section
+• Large luxury banner
+• Brand statement
+• Call to action
+Featured Products
+Craftsmanship Section
+Explain the materials and artisan techniques used in brass, copper, and bronze decor items.
+Collection Highlights
+Export Quality Assurance Section
+Newsletter Signup
+Luxury minimal footer with policy links.
+PRODUCT PAGE
+• Large product imagery
+• Clean layout
+• Material details
+• Export quality information
+• Add to cart button
+• Shipping information
+CONTACT PAGE
+Include:
+• email
+• phone
+• business address
+• contact form
+TECHNICAL REQUIREMENTS
+• Fully responsive design
+• Optimized for mobile devices
+• SEO friendly HTML structure
+• Clean CSS architecture
+• Minimal JavaScript
+• Shopify-compatible Liquid code
+• Footer must contain all policy links
+The theme should be ready to install in Shopify as a custom theme.
+DESIGN INSPIRATION
+Use inspiration from luxury brand websites such as high-end fashion houses and luxury home decor brands. BUT KEEP IT VERY SIMPLE.
+The final result should feel like a premium global luxury brand website rather than a standard ecommerce template.

@@ -1,0 +1,46 @@
+{%- if menu != blank -%}
+  <ul class="nav-list">
+    {%- for link in menu.links -%}
+      <li class="nav-item {% if link.links.size > 0 %}has-dropdown{% endif %}">
+        <a href="{{ link.url }}"
+           class="nav-link {% if link.active %}nav-link--active{% endif %}"
+           {% if link.links.size > 0 %}aria-expanded="false" aria-haspopup="true"{% endif %}>
+          {{ link.title }}
+          {%- if link.links.size > 0 -%}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          {%- endif -%}
+        </a>
+        {%- if link.links.size > 0 -%}
+          <ul class="nav-dropdown">
+            {%- for childlink in link.links -%}
+              <li>
+                <a href="{{ childlink.url }}"
+                   class="nav-dropdown-link {% if childlink.active %}active{% endif %}">
+                  {{ childlink.title }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  <ul class="nav-list">
+    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+    <li class="nav-item has-dropdown">
+      <a href="/collections/all" class="nav-link" aria-expanded="false" aria-haspopup="true">
+        Collections
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="/collections/brass-statues" class="nav-dropdown-link">Brass Statues</a></li>
+        <li><a href="/collections/copper-decor" class="nav-dropdown-link">Copper Decor</a></li>
+        <li><a href="/collections/bronze-sculptures" class="nav-dropdown-link">Bronze Sculptures</a></li>
+        <li><a href="/collections/all" class="nav-dropdown-link">All Products</a></li>
+      </ul>
+    </li>
+    <li class="nav-item"><a href="/pages/about-us" class="nav-link">About</a></li>
+    <li class="nav-item"><a href="/pages/contact-us" class="nav-link">Contact</a></li>
+  </ul>
+{%- endif -%}

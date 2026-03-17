@@ -1,0 +1,103 @@
+<section class="hero-banner" style="{% if section.settings.bg_image != blank %}background-image: url('{{ section.settings.bg_image | image_url: width: 2000 }}');{% endif %}">
+  <div class="hero-grain"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="hero-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h1 class="hero-title">
+        {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading }}
+        {%- else -%}
+          Where Ancient Craft<br>Meets Modern Luxury
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero-subtitle">{{ section.settings.subheading }}</p>
+      {%- else -%}
+        <p class="hero-subtitle">Handcrafted brass, copper &amp; bronze art — curated for the world's finest interiors.</p>
+      {%- endif -%}
+
+      <div class="hero-cta">
+        {%- if section.settings.btn_label != blank -%}
+          <a href="{{ section.settings.btn_url | default: '/collections/all' }}" class="btn btn-primary">
+            {{ section.settings.btn_label }}
+          </a>
+        {%- else -%}
+          <a href="/collections/all" class="btn btn-primary">Explore Collection</a>
+        {%- endif -%}
+        {%- if section.settings.btn2_label != blank -%}
+          <a href="{{ section.settings.btn2_url | default: '/pages/about-us' }}" class="btn btn-ghost">
+            {{ section.settings.btn2_label }}
+          </a>
+        {%- else -%}
+          <a href="/pages/about-us" class="btn btn-ghost">Our Story</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Export Grade Quality"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Primary button label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "btn2_label",
+      "label": "Secondary button label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "btn2_url",
+      "label": "Secondary button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

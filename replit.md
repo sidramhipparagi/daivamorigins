@@ -48,6 +48,26 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/luxury-decor-theme` (`@workspace/luxury-decor-theme`)
+
+React + Vite live preview of the Dhatu luxury metal decor store. Demonstrates all pages, sections, and design of the Shopify theme including:
+- Homepage with hero, products, craftsmanship, and newsletter sections
+- Collections, product detail, cart, about, contact, and all 4 compliance policy pages
+- AI-generated product imagery
+- Outfit Google Font, warm luxury color palette (gold, cream, charcoal)
+
+### `shopify-theme/` (root of workspace)
+
+Complete Shopify-compatible Liquid theme ready for upload. 27 files including:
+- `layout/theme.liquid` — master layout
+- `sections/` — hero-banner, featured-products, craftsmanship, product-grid, newsletter, header, footer
+- `snippets/` — product-card, navigation, price
+- `templates/` — index, collection, product, cart, page + 6 page variants (about, contact, privacy, terms, refund, shipping)
+- `assets/` — theme.css (full luxury design system), theme.js (interactive behaviors)
+- Downloadable as `shopify-theme-dhatu.tar.gz`
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

@@ -1,0 +1,101 @@
+<div class="cart-page section">
+  <div class="container">
+    <h1 class="page-title">Your Cart</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-layout">
+        <div class="cart-items">
+          {% form 'cart', cart, id: 'cart-form' %}
+            {%- for item in cart.items -%}
+              <div class="cart-item" id="cart-item-{{ item.id }}">
+                <div class="cart-item-image">
+                  {%- if item.image -%}
+                    <a href="{{ item.url }}">
+                      <img src="{{ item.image | image_url: width: 200 }}"
+                           alt="{{ item.image.alt | default: item.product.title }}"
+                           width="120"
+                           loading="lazy">
+                    </a>
+                  {%- endif -%}
+                </div>
+
+                <div class="cart-item-details">
+                  <a href="{{ item.url }}" class="cart-item-title">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="cart-item-variant">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                  {%- if item.product.type != blank -%}
+                    <p class="cart-item-type">{{ item.product.type }}</p>
+                  {%- endif -%}
+                </div>
+
+                <div class="cart-item-quantity">
+                  <label for="qty-{{ item.index }}" class="visually-hidden">Quantity</label>
+                  <div class="quantity-input">
+                    <button type="button" class="qty-btn" data-action="minus" data-line="{{ forloop.index }}">−</button>
+                    <input type="number"
+                           id="qty-{{ item.index }}"
+                           name="updates[]"
+                           value="{{ item.quantity }}"
+                           min="0"
+                           class="qty-field"
+                           data-line="{{ forloop.index }}">
+                    <button type="button" class="qty-btn" data-action="plus" data-line="{{ forloop.index }}">+</button>
+                  </div>
+                </div>
+
+                <div class="cart-item-price">{{ item.final_line_price | money }}</div>
+
+                <button class="cart-item-remove"
+                        name="updates[]"
+                        value="0"
+                        data-line="{{ forloop.index }}"
+                        aria-label="Remove {{ item.product.title }}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+            {%- endfor -%}
+          {% endform %}
+        </div>
+
+        <div class="cart-summary">
+          <h2 class="cart-summary-title">Order Summary</h2>
+
+          <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <p class="cart-summary-note">Shipping, taxes and customs duties calculated at checkout.</p>
+
+          <a href="/checkout" class="btn btn-primary btn-full">Proceed to Checkout</a>
+          <a href="/collections/all" class="btn btn-ghost btn-full">Continue Shopping</a>
+
+          <div class="cart-trust-badges">
+            <div class="trust-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Secure Checkout</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Export Certified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="cart-empty-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.4">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>Explore our handcrafted collection and add pieces that speak to you.</p>
+        <a href="/collections/all" class="btn btn-primary">Explore Collection</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

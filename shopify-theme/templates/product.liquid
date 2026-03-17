@@ -1,0 +1,156 @@
+<div class="product-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span aria-hidden="true">/</span>
+      {%- endif -%}
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="product-gallery-main">
+          {%- if product.featured_image -%}
+            <img src="{{ product.featured_image | image_url: width: 1000 }}"
+                 alt="{{ product.featured_image.alt | default: product.title }}"
+                 id="main-product-img"
+                 width="1000"
+                 loading="eager">
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery-thumbs">
+            {%- for image in product.images -%}
+              <button class="product-thumb {% if forloop.first %}active{% endif %}"
+                      data-img-src="{{ image | image_url: width: 1000 }}"
+                      data-img-alt="{{ image.alt | default: product.title }}">
+                <img src="{{ image | image_url: width: 150 }}"
+                     alt="{{ image.alt | default: product.title }}"
+                     width="150"
+                     loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-details">
+        {%- if product.type != blank -%}
+          <span class="product-material-badge">{{ product.type }}</span>
+        {%- endif -%}
+
+        <h1 class="product-title">{{ product.title }}</h1>
+
+        <div class="product-price-wrapper">
+          {% render 'price', product: product %}
+          <span class="product-currency-note">Prices in USD. Inclusive of export packaging.</span>
+        </div>
+
+        {%- unless product.has_only_default_variant -%}
+          {% form 'product', product, id: 'product-form' %}
+            {%- for option in product.options_with_values -%}
+              <div class="product-option">
+                <label class="product-option-label" for="option-{{ option.name | handleize }}">
+                  {{ option.name }}
+                </label>
+                <div class="product-option-values">
+                  {%- for value in option.values -%}
+                    <input type="radio"
+                           id="{{ option.name | handleize }}-{{ value | handleize }}"
+                           name="{{ option.name }}"
+                           value="{{ value }}"
+                           {% if option.selected_value == value %}checked{% endif %}>
+                    <label for="{{ option.name | handleize }}-{{ value | handleize }}" class="product-option-value">
+                      {{ value }}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {% endform %}
+        {%- endunless -%}
+
+        <div class="product-add-form">
+          {% form 'product', product, id: 'product-add-form' %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" id="variant-id">
+
+            <div class="product-quantity">
+              <label for="quantity">Quantity</label>
+              <div class="quantity-input">
+                <button type="button" class="qty-btn" id="qty-minus">−</button>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.selected_or_first_available_variant.inventory_quantity }}" class="qty-field">
+                <button type="button" class="qty-btn" id="qty-plus">+</button>
+              </div>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary btn-full"
+                    {% unless product.available %}disabled{% endunless %}>
+              {%- if product.available -%}
+                Add to Cart
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </button>
+
+            <a href="/cart" class="btn btn-outline btn-full">View Cart</a>
+          {% endform %}
+        </div>
+
+        <div class="product-export-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Export Quality Certified &nbsp;|&nbsp; Securely Packaged &nbsp;|&nbsp; Worldwide Shipping
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-description">
+            <h3>Product Details</h3>
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <div class="product-meta">
+          {%- if product.vendor != blank -%}
+            <div class="product-meta-item">
+              <span class="product-meta-label">Artisan Studio</span>
+              <span class="product-meta-value">{{ product.vendor }}</span>
+            </div>
+          {%- endif -%}
+          {%- if product.type != blank -%}
+            <div class="product-meta-item">
+              <span class="product-meta-label">Material</span>
+              <span class="product-meta-value">{{ product.type }}</span>
+            </div>
+          {%- endif -%}
+          {%- if product.tags.size > 0 -%}
+            <div class="product-meta-item">
+              <span class="product-meta-label">Tags</span>
+              <span class="product-meta-value">{{ product.tags | join: ', ' }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="product-shipping-info">
+          <div class="shipping-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Ships within 5–7 business days. International delivery 10–18 days.</span>
+          </div>
+          <div class="shipping-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Insured shipping with real-time tracking provided.</span>
+          </div>
+          <div class="shipping-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <span>30-day return window for damaged or defective items.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

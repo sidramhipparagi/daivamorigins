@@ -1,0 +1,68 @@
+<section class="section newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-ornament">&#10022;</div>
+      <h2 class="newsletter-title">{{ section.settings.heading | default: 'Join the Inner Circle' }}</h2>
+      <p class="newsletter-subtitle">{{ section.settings.subheading | default: 'Be the first to know about new collections, exclusive offers, and export specials.' }}</p>
+
+      {% form 'customer', class: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter-form-inner">
+          <input type="email"
+                 name="contact[email]"
+                 class="newsletter-input"
+                 placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
+                 required
+                 aria-label="Email address">
+          <button type="submit" class="btn btn-primary newsletter-submit">
+            {{ section.settings.button_label | default: 'Subscribe' }}
+          </button>
+        </div>
+        {%- if form.errors -%}
+          <p class="newsletter-error">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter-success">Thank you for subscribing.</p>
+        {%- endif -%}
+      {% endform %}
+
+      <p class="newsletter-disclaimer">By subscribing, you agree to our <a href="/pages/privacy-policy">Privacy Policy</a>. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Inner Circle"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

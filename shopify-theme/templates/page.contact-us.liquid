@@ -1,0 +1,111 @@
+<div class="contact-page">
+  <div class="page-hero" style="background: #1c1917; padding: 8rem 0 4rem; margin-top: -80px;">
+    <div class="container">
+      <span class="eyebrow" style="color:#b8932a;">Get in Touch</span>
+      <h1 style="font-size:clamp(2.5rem,5vw,4rem); font-weight:700; color:#f8f4ef; margin-top:1rem; letter-spacing:-.02em;">We'd love to hear from you</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="contact-layout" style="display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;">
+        <div class="contact-info">
+          <h2 style="font-size:1.5rem; font-weight:700; margin-bottom:2rem;">Contact Information</h2>
+
+          <div class="contact-info-block" style="margin-bottom:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(28,25,23,0.08);">
+            <h3 style="font-size:.75rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#b8932a; margin-bottom:1rem;">Business Address</h3>
+            <address style="font-style:normal; line-height:1.9; color:#4a4540;">
+              Dhatu Craft Exports Pvt. Ltd.<br>
+              42, Jawahar Nagar, Zone D<br>
+              Jaipur, Rajasthan – 302 004<br>
+              India
+            </address>
+          </div>
+
+          <div class="contact-info-block" style="margin-bottom:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(28,25,23,0.08);">
+            <h3 style="font-size:.75rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#b8932a; margin-bottom:1rem;">Email</h3>
+            <p><a href="mailto:exports@dhatucraft.com" style="color:#1c1917; font-size:1.1rem; transition:color .2s;">exports@dhatucraft.com</a></p>
+            <p style="color:#4a4540; font-size:.875rem; margin-top:.25rem;">For wholesale and bulk enquiries: <a href="mailto:wholesale@dhatucraft.com" style="color:#b8932a;">wholesale@dhatucraft.com</a></p>
+          </div>
+
+          <div class="contact-info-block" style="margin-bottom:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(28,25,23,0.08);">
+            <h3 style="font-size:.75rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#b8932a; margin-bottom:1rem;">Phone</h3>
+            <p><a href="tel:+911414567890" style="color:#1c1917; font-size:1.1rem;">+91-141-456-7890</a></p>
+            <p style="color:#4a4540; font-size:.875rem; margin-top:.25rem;">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
+          </div>
+
+          <div class="contact-info-block">
+            <h3 style="font-size:.75rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#b8932a; margin-bottom:1rem;">Business Hours</h3>
+            <table style="font-size:.875rem; color:#4a4540; line-height:2; width:100%;">
+              <tr><td>Monday – Friday</td><td style="text-align:right;">10:00 AM – 7:00 PM IST</td></tr>
+              <tr><td>Saturday</td><td style="text-align:right;">10:00 AM – 4:00 PM IST</td></tr>
+              <tr><td>Sunday</td><td style="text-align:right;">Closed</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h2 style="font-size:1.5rem; font-weight:700; margin-bottom:2rem;">Send us a Message</h2>
+
+          {% form 'contact', class: 'contact-form' %}
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="contact-name" style="display:block; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem;">Full Name *</label>
+              <input type="text" id="contact-name" name="contact[name]" required
+                     placeholder="John Smith"
+                     style="width:100%; padding:.875rem 1rem; border:1.5px solid rgba(28,25,23,0.15); font-family:inherit; font-size:1rem; background:white; outline:none; transition:border-color .2s;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="contact-email" style="display:block; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem;">Email Address *</label>
+              <input type="email" id="contact-email" name="contact[email]" required
+                     placeholder="your@email.com"
+                     style="width:100%; padding:.875rem 1rem; border:1.5px solid rgba(28,25,23,0.15); font-family:inherit; font-size:1rem; background:white; outline:none; transition:border-color .2s;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="contact-phone" style="display:block; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem;">Phone (with country code)</label>
+              <input type="tel" id="contact-phone" name="contact[phone]"
+                     placeholder="+1 212 555 0100"
+                     style="width:100%; padding:.875rem 1rem; border:1.5px solid rgba(28,25,23,0.15); font-family:inherit; font-size:1rem; background:white; outline:none; transition:border-color .2s;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="contact-subject" style="display:block; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem;">Subject</label>
+              <select id="contact-subject" name="contact[subject]"
+                      style="width:100%; padding:.875rem 1rem; border:1.5px solid rgba(28,25,23,0.15); font-family:inherit; font-size:1rem; background:white; outline:none; -webkit-appearance:none; appearance:none;">
+                <option>General Enquiry</option>
+                <option>Product Enquiry</option>
+                <option>Wholesale / Bulk Order</option>
+                <option>Custom Order / Commission</option>
+                <option>Shipping &amp; Customs</option>
+                <option>Returns &amp; Refunds</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.75rem;">
+              <label for="contact-body" style="display:block; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.5rem;">Message *</label>
+              <textarea id="contact-body" name="contact[body]" required rows="6"
+                        placeholder="Please describe your enquiry in detail..."
+                        style="width:100%; padding:.875rem 1rem; border:1.5px solid rgba(28,25,23,0.15); font-family:inherit; font-size:1rem; background:white; outline:none; resize:vertical; min-height:150px;"></textarea>
+            </div>
+
+            {%- if form.posted_successfully? -%}
+              <div style="background:rgba(184,147,42,.08); border:1px solid rgba(184,147,42,.3); padding:1rem; margin-bottom:1.5rem; color:#1c1917;">
+                <strong>Thank you for your message.</strong> We'll respond within 2 business days.
+              </div>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div style="background:#fff3f3; border:1px solid #f44336; padding:1rem; margin-bottom:1.5rem; color:#c0392b;">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Warm Cream Background */
+  --color-background: hsl(40 20% 97%);
+  /* Deep Charcoal Foreground */
+  --color-foreground: hsl(0 0% 12%);
+  
+  /* Antique Gold Primary */
+  --color-primary: hsl(38 70% 45%);
+  --color-primary-foreground: hsl(40 20% 97%);
+  
+  --color-secondary: hsl(30 10% 90%);
+  --color-secondary-foreground: hsl(0 0% 12%);
+  
+  --color-muted: hsl(40 15% 92%);
+  --color-muted-foreground: hsl(0 0% 40%);
+  
+  --color-accent: hsl(38 40% 85%);
+  --color-accent-foreground: hsl(0 0% 12%);
+  
+  --color-border: hsl(40 15% 85%);
+  --color-input: hsl(40 15% 90%);
+  --color-ring: hsl(38 70% 45%);
+
+  --color-card: hsl(40 20% 99%);
+  --color-card-foreground: hsl(0 0% 12%);
+  --color-card-border: hsl(40 15% 90%);
+
+  --color-popover: hsl(40 20% 99%);
+  --color-popover-foreground: hsl(0 0% 12%);
+  --color-popover-border: hsl(40 15% 90%);
+
+  --color-destructive: hsl(0 70% 50%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  --background: 40 20% 97%;
+  --foreground: 0 0% 12%;
+  --primary: 38 70% 45%;
+  --primary-foreground: 40 20% 97%;
+  --secondary: 30 10% 90%;
+  --secondary-foreground: 0 0% 12%;
+  --muted: 40 15% 92%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 38 40% 85%;
+  --accent-foreground: 0 0% 12%;
+  --border: 40 15% 85%;
+  --input: 40 15% 90%;
+  --ring: 38 70% 45%;
+  --card: 40 20% 99%;
+  --card-foreground: 0 0% 12%;
+  --popover: 40 20% 99%;
+  --popover-foreground: 0 0% 12%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --radius: 0rem; /* Ultra minimal, sharp edges for luxury feel */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    /* Subtle noise texture for entire site to add depth */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-light;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Custom thin scrollbar for luxury feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}

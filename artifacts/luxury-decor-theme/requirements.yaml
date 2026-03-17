@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For cinematic page transitions and scroll reveals essential to the luxury feel"
+  "zustand": "For simple global cart state management without complex providers"
+  "clsx": "For conditional class merging in reusable components"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/luxury-decor-theme/public/images/hero.png"
+    description: "Cinematic, moody lighting on a meticulously handcrafted antique brass statue, warm golden highlights against a dark charcoal background, highly detailed, photorealistic, luxury editorial style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/luxury-decor-theme/public/images/craftsmanship.png"
+    description: "Close up of artisan hands carving intricate details into a polished copper vessel, warm ambient workshop lighting, flying dust, macro photography, premium texture"
+    aspect_ratio: "4:3"
+  - path: "artifacts/luxury-decor-theme/public/images/packaging.png"
+    description: "Minimalist luxury export packaging, matte black box with an antique gold foil stamp and delicate silk ribbon, resting on a textured cream stone surface, elegant lighting"
+    aspect_ratio: "3:4"
+
+notes:
+  - Using Zustand for Cart state to simulate a real e-commerce experience without a backend.
+  - All product data is mocked in a local lib file to provide a full visual preview of the theme.
+  - Framer motion is used extensively for the "cinematic" scroll effects requested in the design brief.

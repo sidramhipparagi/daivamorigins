@@ -1,0 +1,19 @@
+{%- liquid
+  if product.price_varies
+    assign price = product.price_min
+  else
+    assign price = product.price
+  endif
+-%}
+
+<div class="price-wrapper {% if product.compare_at_price > product.price %}price-wrapper--sale{% endif %}">
+  {%- if product.compare_at_price > product.price -%}
+    <span class="price price--sale">{{ product.price | money }}</span>
+    <span class="price price--compare">{{ product.compare_at_price | money }}</span>
+  {%- else -%}
+    <span class="price {% if product.price_varies %}price--from{% endif %}">
+      {%- if product.price_varies -%}From {% endif -%}
+      {{ price | money }}
+    </span>
+  {%- endif -%}
+</div>
